@@ -8,32 +8,38 @@ It is designed to help researchers quickly assess the social impact, news covera
 
 ### Why this script?
 * **WebVPN Support:** Compatible with university proxy systems (e.g., `webvpn.zju.edu.cn`).
-* **Dual Versions:** Offers a specific version optimized for mainland China (CN) and a global version.
+* **Works Everywhere:** One script for all users, including mainland China. The icon is embedded, so no requests go to Google.
 
 ## ✨ Features
 
 * **Broad Support:** Works on ScienceDirect, Nature, Wiley, Springer, IEEE, Taylor & Francis, Oxford Academic, PNAS, AAAS/Science, and more.
-* **Smart Toggle:** A floating button sits in the bottom-right corner. Click to load.
-* **No Google Requests (CN Version):** The CN version uses an embedded SVG Base64 icon, ensuring 100% visibility even without access to Google services.
+* **Smart Toggle:** A floating button sits in the bottom-right corner. Click it to open the Altmetric panel, click it again to close it.
+* **No Google Requests:** The Altmetric logo is embedded as Base64, so it always displays, even without access to Google services.
 
 ## 📥 Installation
 
 First, make sure you have installed a script manager like **Tampermonkey** (Chrome/Edge/Firefox) or **Userscripts** (Safari).
 
-Then, choose the version that fits your network environment:
+Then install the script:
 
-| Version | Description | Install |
-| :--- | :--- | :--- |
-| **CN Version** (Recommended for China) | 🇨🇳 **Best for Mainland China**. Uses embedded SVG icons. No external requests to Google. Fast & Reliable. | [Install CN Version](./Altmetric-Badge-CN.user.js) |
-| **Global Version** (Recommended for Global) | 🌍 **Best for Global Users**. Fetches high-quality favicons from Google services. | [Install Global Version](./Altmetric-Badge-Global.user.js) |
+👉 **[Install Altmetric Badge](https://raw.githubusercontent.com/skymagician/Altmetric-Badge-UserScript/main/Altmetric-Badge.user.js)**
 
 *(Click the link above and your script manager should ask to install it automatically)*
+
+### ⚠️ Upgrading from v1.x (CN / Global versions)
+
+Since v2.0, the separate **CN** and **Global** versions have been merged into a single script, `Altmetric-Badge.user.js`. The old files have been removed, so the old versions **will no longer receive updates**.
+
+If you installed **Altmetric Badge (CN)** or **Altmetric Badge (Global)**:
+
+1. Delete the old script in your script manager.
+2. Install the new version using the link above.
 
 ## 🤖 Credits & Acknowledgements
 
 This project was developed with the assistance of **Google Gemini**.
 Gemini acted as a technical co-pilot, contributing to:
-* **Compatibility:** Creating the Base64 SVG solution for network independence.
+* **Compatibility:** Creating the Base64 icon solution for network independence.
 * **Documentation:** Drafting the release notes and documentation.
 
 ## ⚖️ Disclaimer
