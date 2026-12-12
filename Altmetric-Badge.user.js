@@ -1,7 +1,8 @@
 // ==UserScript==
-// @name         Altmetric Badge
+// @name         Altmetric 论文影响力徽章
+// @name:en      Altmetric Badge
 // @namespace    http://tampermonkey.net/
-// @version      2.0
+// @version      2.1
 // @description  Automatically shows the Altmetric badge on academic publisher websites. Embedded icon, works without access to Google.
 // @author       skymagician
 // @match        https://webvpn.zju.edu.cn/*

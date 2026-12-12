@@ -42,6 +42,11 @@ Gemini acted as a technical co-pilot, contributing to:
 * **Compatibility:** Creating the Base64 icon solution for network independence.
 * **Documentation:** Drafting the release notes and documentation.
 
+Later versions were developed with the assistance of **Claude** (Anthropic), via Claude Code, contributing to:
+* **Bug Fix:** Making the logo button a real toggle, so a second click closes the Altmetric panel.
+* **Unification:** Merging the CN and Global versions into a single script with an embedded logo.
+* **Reliability:** Making sure the panel always becomes visible after loading.
+
 ## ⚖️ Disclaimer
 
 1.  **Unofficial Tool:** This script is an independent open-source project and is **not** affiliated with Altmetric LLP.
