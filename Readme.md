@@ -7,12 +7,12 @@ This is a **Tampermonkey/Userscripts** user script that automatically displays t
 It is designed to help researchers quickly assess the social impact, news coverage, and policy citations of a paper without leaving the page.
 
 ### Why this script?
-* **WebVPN Support:** Compatible with university proxy systems (e.g., `webvpn.zju.edu.cn`).
+* **WebVPN Support:** Compatible with university proxy systems (`webvpn.<university>.edu.cn`, e.g., `webvpn.zju.edu.cn`).
 * **Works Everywhere:** One script for all users, including mainland China. The icon is embedded, so no requests go to Google.
 
 ## ✨ Features
 
-* **Broad Support:** Works on ScienceDirect, Nature, Wiley, Springer, IEEE, Taylor & Francis, Oxford Academic, PNAS, AAAS/Science, and more.
+* **Broad Support:** Works on 60+ publishers and databases, including ScienceDirect, Nature, Cell, The Lancet, NEJM, Wiley, Springer, IEEE, ACS, RSC, APS, IOP, Taylor & Francis, Oxford Academic, PNAS, AAAS/Science, PLOS, MDPI, Frontiers, JSTOR, PubMed / PMC, arXiv, bioRxiv / medRxiv, and more.
 * **Smart Toggle:** A floating button sits in the bottom-right corner. Click it to open the Altmetric panel, click it again to close it.
 * **No Google Requests:** The Altmetric logo is embedded as Base64, so it always displays, even without access to Google services.
 
