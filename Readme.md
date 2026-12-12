@@ -13,6 +13,7 @@ It is designed to help researchers quickly assess the social impact, news covera
 ## ✨ Features
 
 * **Broad Support:** Works on 60+ publishers and databases, including ScienceDirect, Nature, Cell, The Lancet, NEJM, Wiley, Springer, IEEE, ACS, RSC, APS, IOP, Taylor & Francis, Oxford Academic, PNAS, AAAS/Science, PLOS, MDPI, Frontiers, JSTOR, PubMed / PMC, arXiv, bioRxiv / medRxiv, and more.
+* **Economics:** AEA journals, Econometrica (Wiley), JPE (UChicago), QJE / REStud (Oxford), REStat (MIT Press), SSRN, Edward Elgar, IMF eLibrary, Now Publishers, Project MUSE, and more.
 * **Smart Toggle:** A floating button sits in the bottom-right corner. Click it to open the Altmetric panel, click it again to close it.
 * **No Google Requests:** The Altmetric logo is embedded as Base64, so it always displays, even without access to Google services.
 
