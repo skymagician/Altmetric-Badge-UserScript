@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Altmetric Badge (Global)
 // @namespace    http://tampermonkey.net/
-// @version      1.1
+// @version      1.2
 // @description  Automatically shows the Altmetric badge on academic publisher websites. Uses Google Favicon service for high-quality icons.
 // @author       skymagician
 // @match        https://webvpn.zju.edu.cn/*
@@ -57,28 +57,40 @@
     btn.innerHTML = `<img src="${LOGO_URL}" alt="Altmetric">`;
     document.body.appendChild(btn);
 
+    // Altmetric bookmarklet renders the panel as #altmetric-wrapper > #alt_overlay
+    var SCRIPT_SEL = 'script[src*="d1bxh8uas1mnw7.cloudfront.net"]';
     var isToggling = false;
+    function getPanel() { return document.querySelector('#altmetric-wrapper #alt_overlay'); }
+    function closePanel() {
+        var closeLink = document.querySelector('#altmetric-wrapper .close-overlay');
+        if (closeLink) closeLink.click(); // use Altmetric's own close (slide-up animation)
+        setTimeout(function () {
+            var wrapper = document.getElementById('altmetric-wrapper');
+            if (wrapper) wrapper.remove();
+            document.querySelectorAll(SCRIPT_SEL).forEach(function (s) { s.remove(); });
+            isToggling = false;
+        }, 300);
+    }
     btn.onclick = function (e) {
         e.stopPropagation(); e.preventDefault();
         if (isToggling) return;
         isToggling = true;
-        var popover = document.getElementById('_altmetric_popover_el');
-        if (!popover) { loadScript(); }
-        else { popover.remove(); document.querySelectorAll('script[src*="d1bxh8uas1mnw7.cloudfront.net"]').forEach(s => s.remove()); setTimeout(() => { isToggling = false; }, 300); }
+        if (getPanel()) { closePanel(); } else { loadScript(); }
     };
 
     function loadScript() {
         btn.classList.add('is-loading');
-        document.querySelectorAll('script[src*="d1bxh8uas1mnw7.cloudfront.net"]').forEach(s => s.remove());
-        var oldPopover = document.getElementById('_altmetric_popover_el');
-        if (oldPopover) oldPopover.remove();
+        document.querySelectorAll(SCRIPT_SEL).forEach(function (s) { s.remove(); });
+        var oldWrapper = document.getElementById('altmetric-wrapper');
+        if (oldWrapper) oldWrapper.remove();
         var script = document.createElement("script");
         script.setAttribute("src", "https://d1bxh8uas1mnw7.cloudfront.net/assets/content.js?" + Date.now());
         script.setAttribute("type", "text/javascript");
         script.setAttribute("async", "true");
         document.body.appendChild(script);
-        var checkTimer = setInterval(() => { var p = document.getElementById('_altmetric_popover_el'); if (p) { clearInterval(checkTimer); btn.classList.remove('is-loading'); isToggling = false; } }, 500);
-        setTimeout(() => { clearInterval(checkTimer); btn.classList.remove('is-loading'); isToggling = false; }, 5000);
+        var done = function () { clearInterval(checkTimer); clearTimeout(timeout); btn.classList.remove('is-loading'); isToggling = false; };
+        var checkTimer = setInterval(function () { if (getPanel()) done(); }, 200);
+        var timeout = setTimeout(done, 8000);
     }
     if (AUTO_OPEN) { isToggling = true; setTimeout(loadScript, 1500); }
 })();
