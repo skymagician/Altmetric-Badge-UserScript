@@ -3,7 +3,7 @@
 // @name:en      Altmetric Badge
 // @name:zh      Altmetric 徽章
 // @namespace    http://tampermonkey.net/
-// @version      2.3.0
+// @version      2.4.0
 // @description  Automatically shows the Altmetric badge on academic publisher websites. Embedded icon, works without access to Google.
 // @author       skymagician
 // @match        https://webvpn.zju.edu.cn/*
@@ -74,6 +74,7 @@
 // @match        https://pmc.ncbi.nlm.nih.gov/*
 // @match        https://www.ncbi.nlm.nih.gov/pmc/*
 // @match        https://europepmc.org/*
+// @match        https://*.nber.org/*
 // @match        https://*.elgaronline.com/*
 // @match        https://elibrary.imf.org/*
 // @match        https://www.elibrary.imf.org/*
@@ -82,6 +83,8 @@
 // @match        https://*.ingentaconnect.com/*
 // @include      https://webvpn.*.edu.cn/*
 // @grant        GM_addStyle
+// @grant        GM_openInTab
+// @grant        GM.openInTab
 // @icon         data:image/png;base64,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
 // @license      MIT
 // @downloadURL  https://raw.githubusercontent.com/skymagician/Altmetric-Badge-UserScript/main/Altmetric-Badge.user.js
@@ -117,6 +120,60 @@
     // Altmetric bookmarklet renders the panel as #altmetric-wrapper > #alt_overlay
     var SCRIPT_SEL = 'script[src*="d1bxh8uas1mnw7.cloudfront.net"]';
     var isToggling = false;
+    var isLoading = false;
+    var fallbackDone = false;
+
+    // === Fallback: when the page's CSP blocks Altmetric (e.g. NBER), open the details page in a new tab ===
+    function getMeta(names) {
+        for (var i = 0; i < names.length; i++) {
+            var el = document.querySelector('meta[name="' + names[i] + '" i]');
+            if (el && el.content) return el.content.trim();
+        }
+        return '';
+    }
+    function findDoi() {
+        var cands = [getMeta(['citation_doi', 'prism.doi', 'bepress_citation_doi', 'dc.identifier', 'dc.identifier.doi']),
+                     decodeURIComponent(location.pathname)];
+        for (var i = 0; i < cands.length; i++) {
+            var m = cands[i].match(/10\.\d{4,9}\/[^\s?#"<>]+/);
+            if (m) return m[0];
+        }
+        return '';
+    }
+    function getDetailsUrl() {
+        var base = 'https://www.altmetric.com/details.php?';
+        var doi = findDoi();
+        if (doi) return base + 'doi=' + encodeURIComponent(doi);
+        var arxiv = getMeta(['citation_arxiv_id']);
+        if (arxiv) return base + 'arxiv_id=' + encodeURIComponent(arxiv);
+        var pmid = getMeta(['citation_pmid']);
+        if (pmid) return base + 'pmid=' + encodeURIComponent(pmid);
+        return '';
+    }
+    function openTab(url) {
+        // GM APIs open the tab even though we're no longer inside the click handler (no popup blocker)
+        if (typeof GM !== 'undefined' && GM.openInTab) return GM.openInTab(url, false);
+        if (typeof GM_openInTab === 'function') return GM_openInTab(url, false);
+        window.open(url, '_blank');
+    }
+    function fallback() {
+        if (!isLoading || fallbackDone) return;
+        fallbackDone = true;
+        stopLoading();
+        var url = getDetailsUrl();
+        if (url) {
+            btn.title = 'This site blocks the Altmetric panel. Click to open the Altmetric page in a new tab.';
+            openTab(url);
+        } else {
+            btn.title = 'This site blocks the Altmetric panel, and no DOI / arXiv ID / PubMed ID was found on this page.';
+        }
+    }
+    document.addEventListener('securitypolicyviolation', function (e) {
+        var u = e.blockedURI || '';
+        if (u.indexOf('d1bxh8uas1mnw7.cloudfront.net') !== -1 || u.indexOf('altmetric.com') !== -1) fallback();
+    });
+
+    var stopLoading = function () {};
     function getPanel() { return document.querySelector('#altmetric-wrapper #alt_overlay'); }
     function closePanel() {
         var closeLink = document.querySelector('#altmetric-wrapper .close-overlay');
@@ -132,11 +189,14 @@
         e.stopPropagation(); e.preventDefault();
         if (isToggling) return;
         isToggling = true;
-        if (getPanel()) { closePanel(); } else { loadScript(); }
+        if (getPanel()) { closePanel(); }
+        else if (fallbackDone) { isToggling = false; var url = getDetailsUrl(); if (url) openTab(url); }
+        else { loadScript(); }
     };
 
     function loadScript() {
         btn.classList.add('is-loading');
+        isLoading = true;
         document.querySelectorAll(SCRIPT_SEL).forEach(function (s) { s.remove(); });
         var oldWrapper = document.getElementById('altmetric-wrapper');
         if (oldWrapper) oldWrapper.remove();
@@ -144,8 +204,10 @@
         script.setAttribute("src", "https://d1bxh8uas1mnw7.cloudfront.net/assets/content.js?" + Date.now());
         script.setAttribute("type", "text/javascript");
         script.setAttribute("async", "true");
+        script.onerror = fallback; // fired when CSP or the network blocks content.js
         document.body.appendChild(script);
-        var done = function () { clearInterval(checkTimer); clearTimeout(timeout); btn.classList.remove('is-loading'); isToggling = false; };
+        var done = function () { clearInterval(checkTimer); clearTimeout(timeout); btn.classList.remove('is-loading'); isToggling = false; isLoading = false; };
+        stopLoading = done;
         var checkTimer = setInterval(function () {
             if (!getPanel()) return;
             done();
